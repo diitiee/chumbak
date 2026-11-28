@@ -1,128 +1,125 @@
-.horizontal-line {
-    border-bottom: 2px solid #333;
-    margin-top: 10px; 
-  }
-
- 
-  body {
-    margin: 0;
-    padding: 0;
-  }
-  
-  /* Style for the circle container */
-  .circle-container {
-    display: flex;
-    justify-content: space-around; 
-    margin-top: 50px;
-  }
-  
-  /* Style for each circle item (image + name) */
-  .circle-item {
-    text-align: center; 
-  }
-  
-  /* Style for each circle image */
-  .circle {
-    width: 135px; 
-    height: 135px;
-    border-radius: 50%; 
-    object-fit: cover; 
-    margin-bottom: 5px; 
-    transition: transform 0.3s ease;
-  }
-
-  .circle img{
-    width: 100%; 
-    height: 100%;
-    object-fit: cover; 
-    transition: transform 0.3s ease;
-  }
-  .circle:hover img{
-    transform: scale(1.1);
-  }
-  
-  /* Style for each name */
-  .name {
-    margin: 0;
-    font-size: 1em;
-    color: #333; 
-  }
-  .overlay-box1 {
-    position: absolute;
-   margin-left: 280px;
-  margin-top: -270px;
- align-items: center;
-    transform: translate(-50%, -50%);
-    background-color: rgba(4, 72, 61, 0.8); 
-    padding: 10px;
-    width: 450px;
-    height: 50px;
-    text-align: center;
-    color: white;
-  }
-
-  .image-container {
-    overflow: hidden;
-    position: relative;
-    
+:root {
+  --accent: rgba(66, 184, 152, 0.85);
+  --deep: rgba(4, 72, 61, 0.85);
+  --nav-h: 64px;
 }
 
-.image-container img {
-    width: 100%;
-    height: 100%;
-    transition: transform 0.3s ease-in-out; 
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Roboto Slab", serif;
+  padding-top: var(--nav-h);           /* offset for fixed navbar */
+  overflow-x: hidden;
+  color: #222;
 }
 
-.image-container:hover img {
-    transform: scale(1.2); 
-}
- 
-.image-wrapper {
-  position: relative;
-  display: inline-block;
-}
+img { max-width: 100%; }
 
-.image-wrapper img {
-  width: 100%;
-  height: auto;
+/* ---------- Navbar ---------- */
+.navbar { min-height: var(--nav-h); }
+.navbar .nav-link { transition: color .2s; }
+.navbar .nav-link:hover { color: #04483d; }
+.search-form { width: 220px; }
+
+/* ---------- Category circles ---------- */
+.circle-list {
+  display: flex;
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0 0 .5rem;
+  overflow-x: auto;                    /* swipe on mobile */
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.circle-list li { flex: 0 0 auto; scroll-snap-align: start; }
+@media (min-width: 992px) {
+  .circle-list { justify-content: space-between; overflow: visible; }
+}
+.circle-list a { display: block; text-align: center; text-decoration: none; color: #333; }
+.circle-list img {
+  width: clamp(80px, 12vw, 135px);
+  height: clamp(80px, 12vw, 135px);
+  border-radius: 50%;
+  object-fit: cover;
   display: block;
+  margin: 0 auto .4rem;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
+.circle-list a:hover img { transform: scale(1.08); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.circle-list span { font-size: .95rem; }
 
-.image-text {
+/* ---------- Media boxes (video / image pairs) ---------- */
+.media-box { border-radius: .5rem; overflow: hidden; background: #f2f2f2; }
+.media-box video { width: 100%; height: 100%; object-fit: cover; }
+.img-cover { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+
+/* ---------- Carousel ---------- */
+.carousel-inner { border-radius: .5rem; }
+
+/* ---------- Newsletter ---------- */
+.newsletter { position: relative; border-radius: .5rem; overflow: hidden; background: #04483d; }
+.newsletter > img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; }
+.newsletter-box {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: rgba(66, 184, 152, 0.8); 
-  padding: 10px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92%, 480px);
+  padding: 1.5rem 1rem;
+  background: var(--deep);
+  color: #fff;
+}
+.newsletter-input { max-width: 260px; background: transparent; color: #fff; border-color: #fff; }
+.newsletter-input::placeholder { color: rgba(255,255,255,.75); }
+.newsletter-input:focus { background: transparent; color: #fff; }
+
+/* ---------- Section titles ---------- */
+.section-title {
   text-align: center;
-  margin: 0;
-  color: white;
-  margin-bottom: 15px;
-  width: 130px;
-  box-sizing: border-box;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: .08em;
+  margin-bottom: 1.5rem;
 }
 
-  
-  footer {
-    background-image: url('//www.chumbak.com/cdn/shop/files/14_footer_d0d56a2f-2df7-41c0-a78b-25436a2cdabc.jpg?v=1695893379 '); /* Replace with the path to your background image */
-    background-size: cover;
-    color: #fff; /* Text color on top of the background image */
-    text-align: center;
-    padding: 20px;
-    width: 100%;
-    
-  }
-
-  .pic-containerimg {
-    width: 100%;
-    /* height: 100%; */
-    transition: transform 0.3s ease-in-out; 
+/* ---------- Image tiles ---------- */
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: .5rem;
+}
+.tile img { width: 100%; height: auto; display: block; transition: transform .4s ease; }
+.tile:hover img, .tile:focus-visible img { transform: scale(1.08); }
+.tile span {
+  position: absolute;
+  left: 50%; bottom: 12px;
+  transform: translateX(-50%);
+  width: min(80%, 150px);
+  padding: .5rem;
+  text-align: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: clamp(.7rem, 1.6vw, .95rem);
+  letter-spacing: .05em;
 }
 
-.pic-container:hover img {
-    transform: scale(1.2); 
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #04483d url("//www.chumbak.com/cdn/shop/files/14_footer_d0d56a2f-2df7-41c0-a78b-25436a2cdabc.jpg?v=1695893379") center / cover no-repeat;
+  color: #fff;
 }
- 
+.site-footer a { color: #fff; text-decoration: none; opacity: .9; }
+.site-footer a:hover { opacity: 1; text-decoration: underline; }
+.footer-links li { margin-bottom: .4rem; }
+.footer-copy { background: rgba(0, 0, 0, .35); }
 
-      
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  .newsletter > img { min-height: 380px; }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
